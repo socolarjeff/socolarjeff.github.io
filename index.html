@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jeffrey Socolar — Portfolio</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #171717;
+      color: #f4f0e7;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      padding: 32px 7%;
+      font-size: 14px;
+      letter-spacing: 2px;
+    }
+
+    main {
+      min-height: 75vh;
+      padding: 12vh 7%;
+    }
+
+    .eyebrow {
+      color: #aaa59c;
+      letter-spacing: 3px;
+      font-size: 12px;
+    }
+
+    h1 {
+      max-width: 850px;
+      font-size: clamp(44px, 8vw, 100px);
+      line-height: 1.05;
+      letter-spacing: -0.05em;
+      animation: reveal 1s ease-out both;
+    }
+
+    p {
+      max-width: 540px;
+      line-height: 1.8;
+      color: #bcb7ae;
+    }
+
+    footer {
+      padding: 28px 7%;
+      border-top: 1px solid #393939;
+      font-size: 13px;
+      color: #aaa59c;
+    }
+
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      h1 { animation: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>JEFFREY SOCOLAR</header>
+
+  <main>
+    <div class="eyebrow">
+      MARKETING / OPERATIONS / EXECUTION
+    </div>
+
+    <h1>Ideas into action.</h1>
+
+    <p>
+      A portfolio of campaigns, creative projects,
+      digital experiences, and the systems behind them.
+    </p>
+
+    <p>Selected work coming soon.</p>
+  </main>
+
+  <footer>Jeffrey Socolar — Personal Portfolio</footer>
+</body>
+</html>
