@@ -552,3 +552,6 @@ button:focus-visible,a:focus-visible,[role=button]:focus-visible{outline:2px sol
   .project-meta{font-size:11px;margin:6px 0}
   .catalogue-copy .open-file{min-height:35px}
 }
+
+/* Preserve paragraph and metric detail breaks in the finalized case-study copy. */
+.case-summary, .case-section-head p, .case-closing, .case-stat span { white-space: pre-line; }
