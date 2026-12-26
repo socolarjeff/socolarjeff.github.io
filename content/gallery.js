@@ -42,7 +42,7 @@ const workAssets = {
     "w": 1468,
     "h": 1150,
     "title": "Collaboration classifications",
-    "caption": "X-deal records and paid opportunities pending approval."
+    "caption": "Creator pipeline breakdown by market and partnership type. Historical tracking snapshot."
   },
   "02-internal-presentation-cover": {
     "src": "assets/kommune-tiger/internal-presentation-cover.webp",

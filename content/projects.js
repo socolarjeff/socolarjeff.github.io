@@ -9,7 +9,7 @@ const data = {
     "art": "Squishyverse",
     "short": "Creator partnerships and a multi-market operations system.",
     "focus": "Creator operations",
-    "role": "Creator operations / Notion",
+    "role": "Creator partnerships / Operations",
     "label": "Creator operations",
     "period": "2026",
     "involvement": "Influencer marketing & operations support",
@@ -26,7 +26,7 @@ const data = {
     "art": "ONE<br>ISA RUN",
     "short": "A cohesive visual campaign, from social content to physical race collateral.",
     "focus": "Event marketing",
-    "role": "Campaign visuals / communications",
+    "role": "Campaign visuals / Communications",
     "label": "Event marketing",
     "period": "November 2026",
     "involvement": "Marketing materials & selected event coordination",
@@ -43,7 +43,7 @@ const data = {
     "art": "the<br>opisina.",
     "short": "Building the brand, website and internal foundations of an emerging agency.",
     "focus": "Digital / Systems",
-    "role": "Webflow / Asana",
+    "role": "Brand development / Digital / Systems",
     "label": "Website & workflows",
     "period": "2026",
     "involvement": "Digital build & internal operating systems",
@@ -60,7 +60,7 @@ const data = {
     "art": "100<br>DAYS",
     "short": "From a 100-Day Fitness Bootcamp proposal to program execution.",
     "focus": "Campaign activation",
-    "role": "Marketing / Events",
+    "role": "Campaign planning / Program execution",
     "label": "Campaign activation",
     "period": "2024–2025",
     "involvement": "Sales & marketing associate",
@@ -78,26 +78,26 @@ const workCases = {
     "role": "Influencer Marketing & Operations Coordinator",
     "org": "KADE Global · Independent contractor",
     "period": "May–August 2026 · Remote",
-    "intro": "When I joined, creator information already existed, but it was scattered across different records. What began as creator sourcing grew into building a more structured way to manage partnerships, from first contact to published content.",
+    "intro": "I was brought in as an independent contractor to support Squishyverse's influencer marketing efforts, initially focusing on creator sourcing and outreach.\n\nAs the work progressed across four markets, I saw an opportunity to improve how creator information, partnerships and campaign progress were managed. What started as creator sourcing eventually grew into building an entire Creator Operations System.",
     "stats": [
       {
-        "value": "~146",
-        "label": "identified creator records"
-      },
-      {
-        "value": "58",
-        "label": "Hong Kong X-deal creators"
-      },
-      {
         "value": "4",
-        "label": "markets"
+        "label": "Markets supported\nHong Kong, Philippines, United States & Canada"
+      },
+      {
+        "value": "~146",
+        "label": "Creator records tracked"
+      },
+      {
+        "value": "1",
+        "label": "Creator Operations System\nBuilt from scratch"
       }
     ],
-    "statsNote": "Historical pipeline snapshot, including inherited records. These are not counts of published posts or completed collaborations; 19 Hong Kong paid opportunities were pending approval.",
+    "statsNote": "Historical pipeline snapshot, including inherited records. Not a count of completed collaborations.",
     "groups": [
       {
         "title": "Building a system that made sense.",
-        "copy": "I taught myself Notion to build and implement a Creator Operations System from scratch. It centralized creator records and campaign follow-ups, with visibility for the Digital Marketing Manager and CEO. The system helped me track responses, collaboration status, shipments and content alongside my daily work.",
+        "copy": "I taught myself Notion and built a Creator Operations System from scratch, designed around the day-to-day workflow of managing creator partnerships.\n\nThe system brought creator sourcing, outreach, responses, collaboration confirmations, shipment coordination and published content tracking into one centralized workspace.\n\nI managed the system alongside my daily campaign responsibilities, while providing the Digital Marketing Manager and CEO with visibility into ongoing creator activities and campaign progress.",
         "figures": [
           {
             "key": "01-creator-hub-redacted",
@@ -117,29 +117,25 @@ const workCases = {
       },
       {
         "title": "Four markets, one pipeline.",
-        "copy": "I sourced and qualified creators, managed outreach and follow-ups, prepared and distributed content briefs, coordinated seeding, and monitored published content. Across Hong Kong, the Philippines, the United States and Canada, the same pipeline helped keep the moving pieces organized.",
+        "copy": "I sourced and qualified creators across Hong Kong, the Philippines, the United States and Canada based on campaign requirements.\n\nMy responsibilities extended beyond sourcing. I handled creator outreach and follow-ups, responded to inquiries, prepared and distributed content briefs, coordinated product seeding where applicable, and monitored published content.\n\nWith creators progressing through different stages of collaboration, the centralized pipeline helped me keep track of individual partnerships, pending actions and overall campaign progress.",
         "figures": [
-          {
-            "key": "01-creator-records-by-market",
-            "wide": false
-          },
           {
             "key": "01-creator-records-by-deal-type",
             "wide": false
           }
         ],
-        "layout": "two",
+        "layout": "single",
         "note": ""
       },
       {
-        "title": "From outreach to the Hong Kong launch.",
-        "copy": "While based in the Philippines, I coordinated product-exchange creator partnerships for the Hong Kong launch, confirmed availability and DIY Bar visit schedules, shared updates with the local team and tracked live content after visits.",
+        "title": "Bringing creators into the Hong Kong launch.",
+        "copy": "Our official Hong Kong launch featured a DIY Squishy Bar at Toys“R”Us, giving visitors the opportunity to experience the products firsthand.\n\nAs part of the launch, I invited Hong Kong-based creators to join the celebration and try the products in-store while waiting for their own packages to arrive.\n\nWorking remotely from the Philippines, I coordinated creator invitations, confirmed their availability, arranged DIY Bar visit schedules, communicated updates with the local team and tracked published content following their visits.\n\nAt the time of reporting, the Hong Kong creator pipeline included 77 records, with 58 categorized under product-exchange partnerships and 19 paid opportunities pending approval.",
         "figures": [],
         "layout": "two",
         "note": ""
       }
     ],
-    "closing": "What I took from this project was not just the experience of working across markets. It was learning that good creator relationships need equally good operations behind them."
+    "closing": "This engagement reinforced something I believe in: good creator relationships need equally strong operations behind them. Finding the right people is only part of the work. How you keep them engaged and nurture those relationships throughout the process is just as important."
   },
   "kommune": {
     "title": "Kommune & Tiger Fitness and Recovery Club",
@@ -147,11 +143,11 @@ const workCases = {
     "role": "Sales & Marketing Associate",
     "org": "Kommune & Tiger Fitness and Recovery Club",
     "period": "July 2024–May 2025 · On-site",
-    "intro": "Working in a lean team meant being involved in the everyday business, from customer inquiries and membership sales to reporting, front-desk support and campaign execution. The 100-Day Fitness Bootcamp brought those different responsibilities together in one project.",
+    "intro": "I joined Kommune & Tiger as a Sales & Marketing Associate, working in a small team where my responsibilities often extended beyond sales and marketing.\n\nFrom membership inquiries and customer communications to reporting, front desk coverage and everyday operations, the role gave me hands-on exposure to different aspects of running the business.\n\nIt was within this environment that I worked alongside one of our coaches to turn an idea into the 100-Day Fitness Bootcamp, taking the project from its initial proposal through to program completion.",
     "groups": [
       {
         "title": "Turning an idea into a plan.",
-        "copy": "The idea for the first 100-Day Bootcamp came from a coach. Together, we developed the concept, mechanics and purpose. I built the management presentation from scratch, organized the proposal for approval, and prepared a dedicated content plan and calendar.",
+        "copy": "The initial idea for the 100-Day Fitness Bootcamp came from one of our coaches. Together, we developed the concept into a structured program, working through its objectives, mechanics, inclusions and participant incentives.\n\nI prepared the management presentation from scratch, consolidating the club's sales data into visual reports and presenting proposed marketing initiatives, membership promotions and merchandise concepts.\n\nA dedicated section of the presentation focused on the 100-Day Fitness Bootcamp. Together with the coach, we refined the program's purpose, structure, pricing, installment arrangements, participant inclusions and incentives. I translated these discussions into a comprehensive proposal for management to review and approve.\n\nFollowing management approval of the bootcamp, I developed a dedicated content plan and calendar to prepare for the program's launch.",
         "figures": [
           {
             "key": "02-internal-presentation-cover",
@@ -175,7 +171,7 @@ const workCases = {
       },
       {
         "title": "The 100-Day Fitness Bootcamp.",
-        "copy": "After approval, I drafted participant terms, supported promotions, handled inquiries and registrations, monitored three scheduled payments, tracked renewals and outstanding balances, and helped with attendance and feedback through to completion. This happened alongside my regular sales and marketing responsibilities.",
+        "copy": "Once the program was approved, my responsibilities shifted from planning to execution.\n\nI drafted the participant terms and conditions, supported the promotional rollout, handled incoming inquiries, followed up with potential participants and managed registrations.\n\nWith program payments divided into three installments, I was responsible for tracking payment schedules, outstanding balances and renewals, following up with participants throughout the program.\n\nMy involvement continued beyond the launch, assisting with attendance, gathering participant feedback and providing ongoing support through to program completion, all alongside my regular sales and marketing responsibilities.",
         "figures": [
           {
             "key": "02-bootcamp-published-promo",
@@ -187,7 +183,7 @@ const workCases = {
       },
       {
         "title": "Beyond the campaign.",
-        "copy": "My regular work covered membership inquiries and tours, sign-ups, social inboxes, transaction records, and closing-shift responsibilities. I also designed the club’s updated membership flyer to communicate its fitness and recovery offerings.",
+        "copy": "Working in a small team meant stepping in wherever additional support was needed.\n\nWhenever I covered reception shifts, I served as the first point of contact for walk-in customers, conducted facility tours, explained membership packages, processed registrations and handled on-site transactions.\n\nDuring opening shifts, I conducted cash counts to verify the previous evening's records before starting the day's operations. During closing shifts, I checked card transactions and recorded end-of-day sales and transaction totals. I also used Glofox and Excel to maintain membership and transaction records.\n\nAlongside these responsibilities, I managed inquiries and online transactions through the club's social media channels and designed marketing and informational materials to communicate its membership packages, fitness and recovery services.",
         "figures": [
           {
             "key": "02-membership-flyer",
@@ -198,19 +194,19 @@ const workCases = {
         "note": ""
       }
     ],
-    "closing": "The bootcamp taught me how much coordination happens between the first idea and a program that runs all the way to its finish."
+    "closing": "Working at Kommune & Tiger taught me the value of stepping beyond my job description. Being involved in different areas of the business helped me understand how sales, marketing, customer experience and day-to-day operations all work together.\n\nIt was also where I experienced the satisfaction of taking an idea and seeing it through from a proposal to a completed program."
   },
   "isa": {
     "title": "ONE ISA RUN 2026",
     "tagline": "From campaign visuals to race day.",
-    "role": "Campaign Visual Development & Graphic Design",
+    "role": "Campaign Creative & Execution",
     "org": "Client project through The Opisina",
     "period": "October–November 2026 · Race day: November 14",
-    "intro": "ONE ISA RUN 2026 brought the Iloilo Scholastic Academy community together for its Family Day & Fun Run. My scope was campaign visual development, graphic design and participant communications, with race-day supervision of the hired photo and video team.",
+    "intro": "ONE ISA RUN 2026 was Iloilo Scholastic Academy's Family Day & Fun Run, bringing its community together through four race distances in support of the school's Christmas Gift-Giving and Book Donation Drive.\n\nWorking on the project through The Opisina, I built upon the event's existing visual identity to create digital and physical campaign materials and write participant-facing copy leading up to race day.\n\nMost of my creative work was completed remotely, before joining the team on-site to oversee the event's photographer and videographer.",
     "groups": [
       {
-        "title": "Campaign visual development & graphic design.",
-        "copy": "Using the supplied event logo and school colors, I developed a consistent graphic language across social media and physical event materials. My manager supplied the content calendar and handled publication; I wrote captions and designed the campaign materials.",
+        "title": "Developing a visual language.",
+        "copy": "Using the supplied event logo and school colors as my starting point, I translated the existing identity into a consistent graphic style across the campaign materials.\n\nWorking from the content calendar provided by my manager, I designed the social media creatives and wrote their accompanying captions, covering event introductions, registration announcements, race routes, FAQs, race kit claiming and final participant reminders.\n\nI was responsible for developing the creative materials, while my manager oversaw the design review and approval process, as well as the publication of approved materials through the official ONE ISA RUN social media channel.\n\nThe focus was on maintaining visual consistency while making important race information clear and accessible to participants.",
         "figures": [
           {
             "key": "03-more-than-just-a-run",
@@ -234,7 +230,7 @@ const workCases = {
       },
       {
         "title": "Beyond the screen.",
-        "copy": "The visual direction extended into physical event collateral: four color-coded race bib categories, the start/finish race arch and an event photo wall with sponsor acknowledgements along the bottom. These were produced and used during the event.",
+        "copy": "The campaign's visual style extended beyond social media and into the physical event experience.\n\nI designed color-coded race bibs for all four race categories — 1K, 3K, 5K and 10K — along with the start and finish arch and the event photo wall, which incorporated sponsor acknowledgements.\n\nThese designs were subsequently produced and used during the event, carrying the campaign's visual identity from its digital presence all the way to race day.",
         "figures": [
           {
             "key": "03-race-bib-1km",
@@ -266,7 +262,7 @@ const workCases = {
       },
       {
         "title": "On race day.",
-        "copy": "I supervised the hired photography and videography team on-site. This was distinct from full race operations; the organizers and event partners handled the event itself.",
+        "copy": "After working on the campaign remotely, I joined the team on-site on November 14, 2026, to oversee the event's photographer and videographer.\n\nWhile the organizers and event partners managed race operations, my responsibilities on-site focused on coordinating photo and video coverage of the event.",
         "figures": [
           {
             "key": "03-race-day-cover",
@@ -277,7 +273,7 @@ const workCases = {
         "note": ""
       }
     ],
-    "closing": "Seeing the graphics become part of the actual race day was the most rewarding part of this project."
+    "closing": "There's something particularly rewarding about seeing something you designed on a screen become part of a real event, with real people experiencing it."
   },
   "opisina": {
     "title": "The Opisina",
@@ -285,11 +281,11 @@ const workCases = {
     "role": "Brand Growth Marketing Lead",
     "org": "Two-person agency · Back-end operations and creative",
     "period": "September 2026–Present · Remote",
-    "intro": "The Opisina began as a coworking space and a group of remote workers. Together, my colleague and I worked on repositioning it as a creator partnerships agency. She focused on client-facing relationships, while I focused primarily on the creative and operational foundations behind the business.",
+    "intro": "The Opisina began as a coworking space and a community of remote workers. Together with my manager, I worked on repositioning The Opisina as a place where brands and creators meet, build partnerships and bring campaigns to life.\n\nUnder her direction, I focused on building the creative, digital and operational foundations behind the business.",
     "groups": [
       {
         "title": "A new direction for The Opisina.",
-        "copy": "We worked together on the agency’s positioning, services and brand messaging. I designed the logo and helped shape the digital identity, social rebrand and creative direction. The relaunch post was published as the agency returned to its Instagram feed.",
+        "copy": "As part of repositioning The Opisina, my manager and I worked together on defining the agency's services, brand positioning and messaging.\n\nOn the creative side, I designed The Opisina's logo and contributed to the development of its digital identity, visual direction and social media rebrand.\n\nThis included developing the relaunch creative, which was published on Instagram to reintroduce The Opisina and its new direction.",
         "figures": [
           {
             "key": "04-instagram-relaunch-creative",
@@ -301,7 +297,7 @@ const workCases = {
       },
       {
         "title": "Learning Webflow by building the website.",
-        "copy": "I taught myself Webflow while developing the agency’s website, taking the work from its visual direction and messaging to an actual build. I worked on the page structure, typography, service presentation, portfolio, creator recruitment, interactions and contact experience. The site was built but had not been publicly launched.",
+        "copy": "With The Opisina's new direction taking shape, I took on the challenge of redesigning and building its website, teaching myself Webflow along the way.\n\nI worked on everything from the site's structure, visual direction and typography to page layouts, navigation and interactions. The website was designed to introduce the agency, communicate its services, showcase previous work and provide a dedicated space for creator recruitment.\n\nRather than simply designing how the website should look, I translated those ideas into a functional Webflow build. At the time of writing, the redesigned website has yet to be publicly launched.",
         "figures": [
           {
             "key": "04-website-homepage",
@@ -337,7 +333,7 @@ const workCases = {
       },
       {
         "title": "The office behind the website.",
-        "copy": "I configured Asana to organize tasks, project workflows and the creator network. I also built creator intake and applicant tracking, including a published Google Form, to support the team as it grows.",
+        "copy": "Behind The Opisina's digital presence, I worked on establishing a more organized way for our small team to operate.\n\nI configured Asana as our internal Command Center, creating dedicated workspaces for project coordination, content planning, creator network development, live-selling initiatives and internal operating guidelines.\n\nI also developed creator recruitment and intake forms, along with applicant tracking workflows to help us organize incoming submissions and build our creator network as the agency grows.",
         "figures": [
           {
             "key": "04-asana-command-center-redacted",
@@ -353,7 +349,7 @@ const workCases = {
       },
       {
         "title": "Exploring a better client experience.",
-        "copy": "We explored a client-facing operational portal in Lovable to bring campaign progress, creator approvals, deliverables and reporting together. It remained a prototype; the figures and activities shown are demonstration data, not live client results.",
+        "copy": "Beyond our internal workflows, I explored how we could give clients a clearer view of the campaigns we manage for them.\n\nUsing Lovable, I developed a prototype client portal designed to bring campaign progress, creator approvals, deliverables and performance reporting into a single interface.\n\nThe idea was to make campaign information more accessible to clients while reducing unnecessary back-and-forth communication with the team.\n\nThe portal remained a prototype, and all figures and activities displayed are demonstration data rather than actual client results.",
         "figures": [
           {
             "key": "04-client-portal-prototype-demo-redacted",
@@ -364,6 +360,6 @@ const workCases = {
         "note": ""
       }
     ],
-    "closing": "As a two-person team, we are building the foundation first, with room for The Opisina to grow over time."
+    "closing": "Working in a small team has given me the opportunity to learn, experiment and build things that didn't exist yet. It has also reinforced how much I enjoy creating the foundations that allow other people to do their best work."
   }
 };
