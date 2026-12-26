@@ -9,15 +9,40 @@ let current='squishy', busy=false, opener=null, lastState='hero';
 const idCard=$('id-card'),idFront=$('id-flip-front'),idBack=$('id-back'),idFlipBack=$('id-flip-back');
 let idFlipped=false;
 const swing=$('id-swing');
+// On desktop the hanger has its own stage anchor, independent of the card's scroll pose.
+const hanger=swing.querySelector('.id-hanger');
+const hangerTrack=document.createElement('div');
+hangerTrack.className='id-hanger-track';
+hangerTrack.hidden=true;
+hangerTrack.setAttribute('aria-hidden','true');
+const hangerSwing=document.createElement('div');
+hangerSwing.className='id-swing';
+hangerTrack.append(hangerSwing);
+portrait.before(hangerTrack);
+let desktopDetached=false;
+function syncHanger(small){
+  if(small){
+    if(hanger.parentNode!==swing)swing.prepend(hanger);
+    hangerTrack.hidden=true;
+    desktopDetached=false;
+  }else{
+    if(hanger.parentNode!==hangerSwing)hangerSwing.append(hanger);
+    hangerTrack.hidden=false;
+  }
+}
 const swingReduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 let swingAngle=0,swingVelocity=0,swingFrame=0,swingTime=0,dragId=null,dragX=0,dragOrigin=0,dragMoved=false,suppressClick=false;
-function paintSwing(){swing.style.setProperty('--id-swing-angle',swingAngle.toFixed(2)+'deg')}
+function paintSwing(){
+  const angle=swingAngle.toFixed(2)+'deg';
+  swing.style.setProperty('--id-swing-angle',angle);
+  hangerSwing.style.setProperty('--id-swing-angle',angle);
+}
 function resetIdSwing(){
   if(swingFrame)cancelAnimationFrame(swingFrame);
   swingFrame=0;swingTime=0;swingAngle=0;swingVelocity=0;dragId=null;paintSwing();
 }
 function swingLimit(){return innerWidth<=690?6:12}
-function canSwing(){return !swingReduced()&&!idFlipped&&!portrait.inert&&lastState==='hero'}
+function canSwing(){return !swingReduced()&&!desktopDetached&&!idFlipped&&!portrait.inert&&lastState==='hero'}
 function animateSwing(now){
   swingFrame=0;
   if(!canSwing()){resetIdSwing();return;}
@@ -185,6 +210,7 @@ function render(now){requestPending=false;const target=pos(),small=innerWidth<=6
  aside.style.opacity=0;
  const catMode=smooth(.15,.43,t),closingMode=smooth(.7,.97,t);
  let idVisible;
+ syncHanger(small);
  if(small){
    // Pull the whole hanging assembly straight up, behind the header, without
    // fading, scaling, or sliding it sideways. Scroll reversal lowers it again.
@@ -198,6 +224,13 @@ function render(now){requestPending=false;const target=pos(),small=innerWidth<=6
    idVisible=retract<.08;
    if(retract>=.08&&(swingFrame||swingAngle||dragId!==null))resetIdSwing();
  }else{
+   // Retract the strap vertically before the card travels into its archive pose.
+   // The same scroll progress reverses the motion when returning to the hero.
+   const retract=smooth(.045,.18,t);
+   desktopDetached=retract>0;
+   if(desktopDetached&&(swingFrame||swingAngle||dragId!==null))resetIdSwing();
+   hangerTrack.style.translate=`0 ${-(hangerTrack.offsetTop+24)*retract}px`;
+   hangerTrack.style.visibility=retract>=1?'hidden':'visible';
    const prW=portrait.getBoundingClientRect().width||300;
    const pTranslateX=Math.min(210,Math.max(0,Math.min(176,innerWidth*.10)+(portrait.offsetWidth||prW)*.29-24))*catMode+30*closingMode;
    const pTranslateY=260*catMode+60*closingMode;
@@ -205,9 +238,7 @@ function render(now){requestPending=false;const target=pos(),small=innerWidth<=6
    portrait.style.transform=`translate(${pTranslateX}px,${pTranslateY}px) scale(${pScale}) rotate(${catMode*-8}deg)`;
    portrait.style.opacity=1-closingMode;
    portrait.style.visibility='';
-   portrait.style.setProperty('--hanger-fade',String(1-smooth(.06,.31,t)));
    idVisible=(1-closingMode)>.25;
-   if(t>=.30&&(swingFrame||swingAngle||dragId!==null))resetIdSwing();
  }
  if(idFlipped&&!idVisible)setIdFlipped(false,false);
  portrait.inert=!idVisible;

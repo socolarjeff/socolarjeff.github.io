@@ -359,7 +359,7 @@ button:focus-visible,a:focus-visible,[role=button]:focus-visible{outline:2px sol
 .id-face:before{content:'';position:absolute;top:5px;left:50%;transform:translateX(-50%);width:28px;height:7px;border-radius:15px;background:#2a2b2d;box-shadow:inset 0 1px 2px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.36);z-index:5;pointer-events:none}
 .id-front{padding-top:19px}
 .id-back{padding-top:20px}
-/* The hanging attachment fades once the badge becomes a small archive detail. */
+/* The desktop hanger retracts independently; mobile retains the hanging assembly. */
 @media(min-width:691px){.portrait{top:clamp(254px,32svh,420px);right:8vw;width:clamp(206px,21vw,308px)}}
 @media(max-width:690px){
  .portrait{top:calc(62svh + 40px);}
@@ -401,7 +401,7 @@ button:focus-visible,a:focus-visible,[role=button]:focus-visible{outline:2px sol
 .id-number-pending{color:var(--muted);font-style:italic}
 .id-back-footer{padding-top:12px;font-size:8px}
 @media(min-width:691px){
-  .portrait{width:clamp(205px,17.4vw,255px);top:clamp(230px,29svh,320px);right:clamp(56px,10vw,176px)}
+  .portrait,.id-hanger-track{width:clamp(205px,17.4vw,255px);top:clamp(230px,29svh,320px);right:clamp(56px,10vw,176px)}
 }
 @media(max-width:690px){
   .portrait{top:calc(64svh + 8px);right:12%;width:min(41vw,180px)}
@@ -555,3 +555,10 @@ button:focus-visible,a:focus-visible,[role=button]:focus-visible{outline:2px sol
 
 /* Preserve paragraph and metric detail breaks in the finalized case-study copy. */
 .case-summary, .case-section-head p, .case-closing, .case-stat span { white-space: pre-line; }
+
+/* Independent desktop lanyard: share the original badge anchor and swing pivot,
+   but retract upward without inheriting the badge's translate/scale/rotation. */
+.id-hanger-track{position:absolute;height:0;z-index:7;pointer-events:none;
+  transform-origin:center top;rotate:1.35deg;will-change:translate}
+.id-hanger-track[hidden]{display:none}
+.id-hanger-track .id-hanger{opacity:1;transition:none}
