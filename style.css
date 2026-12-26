@@ -587,3 +587,14 @@ button:focus-visible,a:focus-visible,[role=button]:focus-visible{outline:2px sol
 .id-hanger{height:calc(var(--id-tether-length) + var(--id-extension,0px))}
 .portrait.id-elastic-ready .id-front{touch-action:none;cursor:grab}
 .portrait.id-elastic-ready .id-front:active{cursor:grabbing}
+
+/* Mobile hero actions: stacked primary button and secondary text link. */
+@media(max-width:690px){
+  .hero-copy .link-row{flex-direction:column;align-items:flex-start;flex-wrap:nowrap;gap:5px}
+  .hero-copy .link-row .action:not(.primary){
+    border:0;background:none;min-height:36px;padding:5px 0;
+    font-size:12px;line-height:1.3;font-weight:600;letter-spacing:0;text-transform:none;
+    text-decoration:underline;text-underline-offset:4px;
+  }
+  .hero-copy .link-row .action:not(.primary):hover{color:var(--copper)}
+}
