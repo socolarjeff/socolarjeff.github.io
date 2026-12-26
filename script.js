@@ -92,7 +92,7 @@ const setProject=id=>{
  $('active-title').textContent=d.name;$('active-title').dataset.project=id;$('active-description').textContent=d.short;$('active-role').textContent=d.role;
  $('screen-cover').dataset.id=id;$('cover-title').src=projectLogos[id];$('cover-title').alt=d.name;$('screen-label').textContent=d.label;
 };
-document.querySelectorAll('.rail-item').forEach(b=>b.addEventListener('click',()=>setProject(b.dataset.id)));
+document.querySelectorAll('.rail-item').forEach(b=>b.addEventListener('click',()=>{setProject(b.dataset.id);compute();requestRender()}));
 const node=(tag,cls,txt)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el;};
 const assetDialog=$('asset-dialog'),assetImage=$('asset-full-image'),assetViewScroll=$('asset-view-scroll');
 let assetOpener=null;
@@ -145,7 +145,7 @@ const fillCase=()=>{
 };
 
 let maxScroll=1, startY=0, requestPending=false;
-let mobileProgress=null,mobileFrameTime=0,mobileGeometry=null;
+let mobileProgress=null,mobileFrameTime=0,mobileGeometry=null,catalogueGeometry=null;
 function compute(){
   startY=journey.getBoundingClientRect().top+window.scrollY;
   const small=innerWidth<=690;
@@ -154,6 +154,13 @@ function compute(){
   const stageHeight=small?(world.offsetHeight||innerHeight):innerHeight;
   maxScroll=Math.max(1,journey.offsetHeight-stageHeight);
   mobileGeometry=small?{stageHeight,lh:Math.max(1,laptop.offsetHeight),laptopTop:laptop.offsetTop,contactBottom:contact.offsetTop+contact.offsetHeight}:null;
+  // Measure the actual project rail (including its label and wrapped titles).
+  // Offset geometry does not include the existing animated transforms.
+  catalogueGeometry={
+    height:Math.max(1,laptop.offsetHeight),top:laptop.offsetTop,
+    railTop:rail.offsetTop,copyBottom:catalogue.offsetTop+catalogue.offsetHeight,
+    headerHeight:document.querySelector('.topbar')?.offsetHeight||(small?60:78)
+  };
 }
 function motionProgress(target,small,now){
   if(!small||reduced()){mobileProgress=null;mobileFrameTime=0;return target;}
@@ -218,16 +225,35 @@ function render(now){requestPending=false;const target=pos(),small=innerWidth<=6
  const closeScale=small?clamp((stageHeight-58-closeTop)/lh,.44,.93):.88;
  const closeY=small?closeTop-(g?g.laptopTop:laptop.offsetTop)-lh*.6*(1-closeScale):
      innerHeight*.51-laptop.offsetTop-lh*(.6-.1*closeScale);
- const laptopScale=(.87+.13*catMode)*(1+(closeScale-1)*closingMode);
- laptop.style.transform=small?`translate3d(0,${60*lSlide+closeY*closingMode}px,0) scale(${laptopScale})`:
-     `translateY(${55*lSlide+closeY*closingMode}px) scale(${laptopScale}) rotateX(${lSlide*4}deg)`;
+ const rawScale=(.87+.13*catMode)*(1+(closeScale-1)*closingMode);
+ const rawY=(small?60:55)*lSlide+closeY*closingMode;
+ let laptopScale=rawScale,laptopY=rawY;
+ // Reserve an actual gap above the rail. First lift the laptop; only shrink
+ // when the browser window is too short to fit it at the original scale.
+ if(catalogueGeometry&&cAlpha>0){
+   const {height,top,railTop,copyBottom,headerHeight}=catalogueGeometry;
+   const origin=height*.6;
+   const bottom=railTop-(small?12:20);
+   const minTop=small?Math.max(headerHeight+10,copyBottom+12+(1-catIn)*30-catOut*18):headerHeight+24;
+   const scale=Math.min(rawScale,Math.max(.18,(bottom-minTop)/height));
+   const preferredTop=top+origin*(1-scale)+rawY;
+   const fittedTop=Math.min(bottom-height*scale,Math.max(minTop,preferredTop));
+   const fittedY=fittedTop-top-origin*(1-scale);
+   // Full clearance as soon as selections are visible, then blend back into
+   // the unchanged closing pose as the archive disappears.
+   const fit=smooth(0,.30,cAlpha);
+   laptopScale=rawScale+(scale-rawScale)*fit;
+   laptopY=rawY+(fittedY-rawY)*fit;
+ }
+ laptop.style.transform=small?`translate3d(0,${laptopY}px,0) scale(${laptopScale})`:
+     `translateY(${laptopY}px) scale(${laptopScale}) rotateX(${lSlide*4}deg)`;
  $('screen-rest').style.opacity=smooth(.79,.95,t);
  screen.style.cursor=closingMode>.65?'default':'zoom-in';
 
  const interactive=cAlpha>.58;
  laptop.classList.toggle('interactive',interactive);
  screen.tabIndex=interactive?0:-1;
- rail.style.opacity=cAlpha;rail.classList.toggle('interactive',interactive);
+ rail.style.opacity=cAlpha;rail.classList.toggle('interactive',interactive);rail.inert=!interactive;rail.setAttribute('aria-hidden',String(!interactive));
  rail.querySelectorAll('button').forEach(b=>{b.tabIndex=interactive?0:-1});
  $('open-file').tabIndex=interactive?0:-1;
  contact.querySelector('a').tabIndex=endAlpha>.7?0:-1;
