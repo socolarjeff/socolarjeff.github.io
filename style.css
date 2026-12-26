@@ -562,3 +562,28 @@ button:focus-visible,a:focus-visible,[role=button]:focus-visible{outline:2px sol
   transform-origin:center top;rotate:1.35deg;will-change:translate}
 .id-hanger-track[hidden]{display:none}
 .id-hanger-track .id-hanger{opacity:1;transition:none}
+
+/* Elastic tether and shorter main journey, with less static catalogue travel. */
+.journey{height:220svh;min-height:1080px}
+.sticky-world{
+  --id-rest-width:clamp(205px,17.4vw,255px);
+  --id-rest-top:max(85px,min(clamp(250px,34svh,355px),calc(100svh - var(--id-rest-width)/.685 - 42px)));
+  --id-tether-length:calc(var(--id-rest-top) + 12px);
+}
+@media(min-width:691px){
+  .portrait,.id-hanger-track{top:var(--id-rest-top);width:var(--id-rest-width)}
+}
+@media(max-width:690px){
+  .journey{height:218svh;min-height:0}
+  .sticky-world{
+    --id-rest-width:min(41vw,180px,max(112px,calc((100svh - 385px)*.685)));
+    --id-rest-top:calc(100svh - 48px - var(--id-rest-width)/.685);
+  }
+}
+.id-swing{
+  transform-origin:50% calc(-1 * var(--id-tether-length));
+  transform:rotate(var(--id-swing-angle,0deg)) translateY(var(--id-extension,0px));
+}
+.id-hanger{height:calc(var(--id-tether-length) + var(--id-extension,0px))}
+.portrait.id-elastic-ready .id-front{touch-action:none;cursor:grab}
+.portrait.id-elastic-ready .id-front:active{cursor:grabbing}

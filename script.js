@@ -31,59 +31,91 @@ function syncHanger(small){
   }
 }
 const swingReduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-let swingAngle=0,swingVelocity=0,swingFrame=0,swingTime=0,dragId=null,dragX=0,dragOrigin=0,dragMoved=false,suppressClick=false;
+// Two spring axes: angular swing and radial stretch, sharing a fixed ceiling anchor.
+let swingAngle=0,swingVelocity=0,extension=0,extensionVelocity=0,swingFrame=0,swingTime=0;
+let dragId=null,dragX=0,dragY=0,dragBaseX=0,dragBaseY=0,dragReach=0,dragLastTime=0,dragMoved=false,suppressClick=false;
+const deg=Math.PI/180;
 function paintSwing(){
-  const angle=swingAngle.toFixed(2)+'deg';
-  swing.style.setProperty('--id-swing-angle',angle);
-  hangerSwing.style.setProperty('--id-swing-angle',angle);
+  for(const el of [swing,hangerSwing]){
+    el.style.setProperty('--id-swing-angle',swingAngle.toFixed(2)+'deg');
+    el.style.setProperty('--id-extension',extension.toFixed(2)+'px');
+  }
 }
 function resetIdSwing(){
   if(swingFrame)cancelAnimationFrame(swingFrame);
-  swingFrame=0;swingTime=0;swingAngle=0;swingVelocity=0;dragId=null;paintSwing();
+  swingFrame=0;swingTime=0;swingAngle=0;swingVelocity=0;extension=0;extensionVelocity=0;
+  if(dragId!==null){
+    const pointer=dragId;dragId=null;suppressClick=true;
+    if(idFront.hasPointerCapture?.(pointer))idFront.releasePointerCapture(pointer);
+  }
+  paintSwing();
 }
-function swingLimit(){return innerWidth<=690?6:12}
+function swingLimit(){return innerWidth<=690?22:34}
+function stretchLimit(){return Math.min(innerWidth<=690?90:150,innerHeight*(innerWidth<=690?.11:.17))}
+function compressionLimit(){return innerWidth<=690?46:70}
 function canSwing(){return !swingReduced()&&!desktopDetached&&!idFlipped&&!portrait.inert&&lastState==='hero'}
+function updateElasticReady(){portrait.classList.toggle('id-elastic-ready',canSwing())}
 function animateSwing(now){
   swingFrame=0;
   if(!canSwing()){resetIdSwing();return;}
   if(dragId!==null)return;
-  const dt=swingTime?Math.min(2,Math.max(.5,(now-swingTime)/16.667)):1;
+  const dt=swingTime?Math.min(1.65,Math.max(.5,(now-swingTime)/16.667)):1;
   swingTime=now;
-  // A damped spring, returning the badge to its hanging equilibrium.
-  swingVelocity+=(-.032*swingAngle-.11*swingVelocity)*dt;
+  // Damped springs overshoot gently after release, then settle to the exact resting pose.
+  swingVelocity+=(-.038*swingAngle-.135*swingVelocity)*dt;
+  extensionVelocity+=(-.052*extension-.18*extensionVelocity)*dt;
   swingAngle=clamp(swingAngle+swingVelocity*dt,-swingLimit(),swingLimit());
-  if(Math.abs(swingAngle)<.045&&Math.abs(swingVelocity)<.025){resetIdSwing();return;}
+  extension=clamp(extension+extensionVelocity*dt,-compressionLimit(),stretchLimit());
+  if(Math.abs(swingAngle)<.045&&Math.abs(swingVelocity)<.025&&Math.abs(extension)<.25&&Math.abs(extensionVelocity)<.12){resetIdSwing();return;}
   paintSwing();swingFrame=requestAnimationFrame(animateSwing);
 }
 function resumeSwing(){if(!swingFrame&&canSwing()){swingTime=0;swingFrame=requestAnimationFrame(animateSwing)}}
 function nudgeSwing(force){if(!canSwing()||dragId!==null)return;swingVelocity+=force;resumeSwing()}
-idFront.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')nudgeSwing(.85)});
-idFront.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')nudgeSwing(-.35)});
+idFront.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')nudgeSwing(.65)});
+idFront.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')nudgeSwing(-.30)});
 idFront.addEventListener('pointerdown',e=>{
+  if(dragId!==null)return;
   suppressClick=false;
   if(!canSwing()||(e.pointerType==='mouse'&&e.button!==0))return;
   if(swingFrame)cancelAnimationFrame(swingFrame);
-  swingFrame=0;dragId=e.pointerId;dragX=e.clientX;dragOrigin=swingAngle;dragMoved=false;swingVelocity=0;
+  swingFrame=0;dragId=e.pointerId;dragX=e.clientX;dragY=e.clientY;dragMoved=false;swingVelocity=0;extensionVelocity=0;
+  // Measure the resting tether and use the badge midpoint as the drag target.
+  dragReach=Math.max(80,hanger.offsetHeight-extension)+idCard.offsetHeight*.5;
+  const reach=dragReach+extension,angle=swingAngle*deg;
+  dragBaseX=-Math.sin(angle)*reach;dragBaseY=Math.cos(angle)*reach;dragLastTime=e.timeStamp;
   idFront.setPointerCapture?.(e.pointerId);
 });
 idFront.addEventListener('pointermove',e=>{
   if(e.pointerId!==dragId)return;
-  const dx=e.clientX-dragX;
-  if(Math.abs(dx)>7)dragMoved=true;
+  const dx=e.clientX-dragX,dy=e.clientY-dragY;
+  if(Math.hypot(dx,dy)>7)dragMoved=true;
   if(!dragMoved)return;
-  const next=clamp(dragOrigin-dx/(innerWidth<=690?8:6),-swingLimit(),swingLimit());
-  swingVelocity=clamp((next-swingAngle)*.8,-3,3);
-  swingAngle=next;paintSwing();
+  // Account for the badge's slight resting tilt, then solve angle and radial extension.
+  const tilt=1.35*deg;
+  const x=dragBaseX+dx*Math.cos(tilt)+dy*Math.sin(tilt);
+  const y=Math.max(dragReach*.35,dragBaseY-dx*Math.sin(tilt)+dy*Math.cos(tilt));
+  const nextExtension=clamp(Math.hypot(x,y)-dragReach,-compressionLimit(),stretchLimit());
+  const reach=dragReach+nextExtension;
+  const anchorX=portrait.offsetLeft+portrait.offsetWidth*.5;
+  const leftLimit=Math.asin(clamp((anchorX-36)/reach,0,1))/deg;
+  const rightLimit=Math.asin(clamp((innerWidth-anchorX-36)/reach,0,1))/deg;
+  const nextAngle=clamp(-Math.atan2(x,y)/deg,-Math.min(swingLimit(),rightLimit),Math.min(swingLimit(),leftLimit));
+  const dt=clamp((e.timeStamp-dragLastTime)/16.667,.5,4);
+  swingVelocity=clamp((nextAngle-swingAngle)/dt,-4,4);
+  extensionVelocity=clamp((nextExtension-extension)/dt,-18,18);
+  swingAngle=nextAngle;extension=nextExtension;dragLastTime=e.timeStamp;paintSwing();
 });
 function releaseId(e,cancelled=false){
   if(e.pointerId!==dragId)return;
   suppressClick=dragMoved||cancelled;
+  if(cancelled||e.timeStamp-dragLastTime>85){swingVelocity=0;extensionVelocity=0;}
   dragId=null;
   if(idFront.hasPointerCapture?.(e.pointerId))idFront.releasePointerCapture(e.pointerId);
   resumeSwing();
 }
 idFront.addEventListener('pointerup',e=>releaseId(e));
 idFront.addEventListener('pointercancel',e=>releaseId(e,true));
+idFront.addEventListener('lostpointercapture',e=>releaseId(e,true));
 
 function setIdFlipped(next,focus=true){
   idFlipped=Boolean(next);
@@ -97,6 +129,7 @@ function setIdFlipped(next,focus=true){
   idFront.setAttribute('aria-hidden',String(idFlipped));
   idFront.setAttribute('aria-expanded',String(idFlipped));
   idFront.tabIndex=idFlipped?-1:0;
+  updateElasticReady();
   if(focus)(idFlipped?idFlipBack:idFront).focus({preventScroll:true});
 }
 idFront.addEventListener('click',e=>{if(suppressClick&&e?.detail!==0){suppressClick=false;return;}suppressClick=false;setIdFlipped(true)});
@@ -171,6 +204,50 @@ const fillCase=()=>{
 
 let maxScroll=1, startY=0, requestPending=false;
 let mobileProgress=null,mobileFrameTime=0,mobileGeometry=null,catalogueGeometry=null;
+let catalogueMeasure=null;
+function longestCatalogueBottom(stageHeight){
+  // Measure each actual title/description/role layout at this viewport.
+  // Keep the selected text intact before the browser paints; the resulting
+  // reserved region is shared by every mobile project (including the longest).
+  const key=[innerWidth,stageHeight,catalogue.offsetWidth,catalogue.offsetTop,
+    matchMedia('(max-height:680px)').matches].join(':');
+  if(catalogueMeasure?.key===key)return catalogueMeasure.bottom;
+  const title=$('active-title'),desc=$('active-description'),role=$('active-role');
+  const original=[title.textContent,title.dataset.project,desc.textContent,role.textContent];
+  let bottom=catalogue.offsetTop+catalogue.offsetHeight;
+  try{
+    for(const [id,d] of Object.entries(data)){
+      title.textContent=d.name;title.dataset.project=id;
+      desc.textContent=d.short;role.textContent=d.role;
+      bottom=Math.max(bottom,catalogue.offsetTop+catalogue.offsetHeight);
+    }
+  }finally{
+    title.textContent=original[0];
+    if(original[1]===undefined)delete title.dataset.project;else title.dataset.project=original[1];
+    desc.textContent=original[2];role.textContent=original[3];
+  }
+  catalogueMeasure={key,bottom};
+  return bottom;
+}
+function mobileLaptopPose(t,g,c){
+  const {lh:height,laptopTop,stageHeight,contactBottom}=g;
+  const origin=height*.6;
+  const workBottom=c.railTop-12;
+  const workCopyBottom=Math.max(c.headerHeight+10,c.copyBottom+12);
+  const workScale=clamp((workBottom-workCopyBottom)/height,.18,1);
+  // Enter once and stay in the same fitted pose for every project selection.
+  const entry=smooth(.20,.42,t);
+  const entryScale=workScale*(.86+.14*entry);
+  const entryTop=workBottom-height*entryScale;
+  // Work -> Connection: interpolate directly between the two final poses.
+  // No second fitting pass while the rail fades; this prevents a hop or resize reversal.
+  const exit=smooth(.75,.97,t);
+  const closeTop=Math.max(contactBottom+16,stageHeight*.49);
+  const closeScale=clamp((stageHeight-58-closeTop)/height,.18,.93);
+  const scale=entryScale+(closeScale-entryScale)*exit;
+  const top=entryTop+(closeTop-entryTop)*exit;
+  return {scale,y:top-laptopTop-origin*(1-scale),top,bottom:top+height*scale};
+}
 function compute(){
   startY=journey.getBoundingClientRect().top+window.scrollY;
   const small=innerWidth<=690;
@@ -183,7 +260,7 @@ function compute(){
   // Offset geometry does not include the existing animated transforms.
   catalogueGeometry={
     height:Math.max(1,laptop.offsetHeight),top:laptop.offsetTop,
-    railTop:rail.offsetTop,copyBottom:catalogue.offsetTop+catalogue.offsetHeight,
+    railTop:rail.offsetTop,copyBottom:small?longestCatalogueBottom(stageHeight):catalogue.offsetTop+catalogue.offsetHeight,
     headerHeight:document.querySelector('.topbar')?.offsetHeight||(small?60:78)
   };
 }
@@ -198,10 +275,21 @@ function motionProgress(target,small,now){
   return mobileProgress;
 }
 function pos(){return clamp((window.scrollY-startY)/maxScroll)};
-function go(t){compute();window.scrollTo({top:startY+maxScroll*t,behavior:reduced()?'instant':'smooth'});}
+// Compress the static Work plateau more than the surrounding cinematic transitions.
+const sceneT=[0,.42,.70,1],sceneP=[0,.48,.66,1];
+function mapScene(value,from,to){
+  const x=clamp(value);
+  for(let i=1;i<from.length;i++){
+    if(x<=from[i])return to[i-1]+(to[i]-to[i-1])*(x-from[i-1])/(from[i]-from[i-1]);
+  }
+  return 1;
+}
+function sceneProgress(p){return mapScene(p,sceneP,sceneT)}
+function scenePosition(t){return mapScene(t,sceneT,sceneP)}
+function go(t){compute();window.scrollTo({top:startY+maxScroll*scenePosition(t),behavior:reduced()?'instant':'smooth'});}
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(parseFloat(b.dataset.go))));
 $('brand-home').addEventListener('click',e=>{e.preventDefault();go(0)});
-function render(now){requestPending=false;const target=pos(),small=innerWidth<=690,t=motionProgress(target,small,now);
+function render(now){requestPending=false;const target=pos(),small=innerWidth<=690,p=motionProgress(target,small,now),t=sceneProgress(p);
  const hOut=smooth(.06,.30,t),catIn=smooth(.19,.42,t),catOut=smooth(.70,.88,t), conIn=smooth(.72,.95,t);
  const hAlpha=1-hOut,cAlpha=catIn*(1-catOut),endAlpha=conIn;
  hero.style.opacity=hAlpha;hero.style.transform=`translateY(${small?0:-42}%) translateY(${-hOut*46}px)`;hero.style.pointerEvents=hAlpha>.55?'auto':'none';hero.inert=hAlpha<=.55;hero.setAttribute('aria-hidden',String(hAlpha<=.55));
@@ -222,13 +310,13 @@ function render(now){requestPending=false;const target=pos(),small=innerWidth<=6
    portrait.style.visibility=retract>=1?'hidden':'visible';
    portrait.style.setProperty('--hanger-fade','1');
    idVisible=retract<.08;
-   if(retract>=.08&&(swingFrame||swingAngle||dragId!==null))resetIdSwing();
+   if(retract>=.08&&(swingFrame||swingAngle||extension||dragId!==null))resetIdSwing();
  }else{
    // Retract the strap vertically before the card travels into its archive pose.
    // The same scroll progress reverses the motion when returning to the hero.
    const retract=smooth(.045,.18,t);
    desktopDetached=retract>0;
-   if(desktopDetached&&(swingFrame||swingAngle||dragId!==null))resetIdSwing();
+   if(desktopDetached&&(swingFrame||swingAngle||extension||dragId!==null))resetIdSwing();
    hangerTrack.style.translate=`0 ${-(hangerTrack.offsetTop+24)*retract}px`;
    hangerTrack.style.visibility=retract>=1?'hidden':'visible';
    const prW=portrait.getBoundingClientRect().width||300;
@@ -248,33 +336,31 @@ function render(now){requestPending=false;const target=pos(),small=innerWidth<=6
 
  const lAlpha=smooth(.17,.37,t),lSlide=1-smooth(.24,.48,t);
  laptop.style.opacity=lAlpha;
- const g=small&&mobileGeometry?mobileGeometry:null;
- const lh=g?g.lh:Math.max(1,laptop.offsetHeight);
- const contactBottom=g?g.contactBottom:contact.offsetTop+contact.offsetHeight;
- const stageHeight=g?g.stageHeight:innerHeight;
- const closeTop=small?Math.max(contactBottom+16,stageHeight*.49):0;
- const closeScale=small?clamp((stageHeight-58-closeTop)/lh,.44,.93):.88;
- const closeY=small?closeTop-(g?g.laptopTop:laptop.offsetTop)-lh*.6*(1-closeScale):
-     innerHeight*.51-laptop.offsetTop-lh*(.6-.1*closeScale);
- const rawScale=(.87+.13*catMode)*(1+(closeScale-1)*closingMode);
- const rawY=(small?60:55)*lSlide+closeY*closingMode;
- let laptopScale=rawScale,laptopY=rawY;
- // Reserve an actual gap above the rail. First lift the laptop; only shrink
- // when the browser window is too short to fit it at the original scale.
- if(catalogueGeometry&&cAlpha>0){
-   const {height,top,railTop,copyBottom,headerHeight}=catalogueGeometry;
-   const origin=height*.6;
-   const bottom=railTop-(small?12:20);
-   const minTop=small?Math.max(headerHeight+10,copyBottom+12+(1-catIn)*30-catOut*18):headerHeight+24;
-   const scale=Math.min(rawScale,Math.max(.18,(bottom-minTop)/height));
-   const preferredTop=top+origin*(1-scale)+rawY;
-   const fittedTop=Math.min(bottom-height*scale,Math.max(minTop,preferredTop));
-   const fittedY=fittedTop-top-origin*(1-scale);
-   // Full clearance as soon as selections are visible, then blend back into
-   // the unchanged closing pose as the archive disappears.
-   const fit=smooth(0,.30,cAlpha);
-   laptopScale=rawScale+(scale-rawScale)*fit;
-   laptopY=rawY+(fittedY-rawY)*fit;
+ let laptopScale,laptopY;
+ if(small&&mobileGeometry&&catalogueGeometry){
+   const pose=mobileLaptopPose(t,mobileGeometry,catalogueGeometry);
+   laptopScale=pose.scale;laptopY=pose.y;
+ }else{
+   // Preserve the existing desktop composition and its independent fit.
+   const lh=Math.max(1,laptop.offsetHeight);
+   const closeScale=.88;
+   const closeY=innerHeight*.51-laptop.offsetTop-lh*(.6-.1*closeScale);
+   const rawScale=(.87+.13*catMode)*(1+(closeScale-1)*closingMode);
+   const rawY=55*lSlide+closeY*closingMode;
+   laptopScale=rawScale;laptopY=rawY;
+   if(catalogueGeometry&&cAlpha>0){
+     const {height,top,railTop,headerHeight}=catalogueGeometry;
+     const origin=height*.6;
+     const bottom=railTop-20;
+     const minTop=headerHeight+24;
+     const scale=Math.min(rawScale,Math.max(.18,(bottom-minTop)/height));
+     const preferredTop=top+origin*(1-scale)+rawY;
+     const fittedTop=Math.min(bottom-height*scale,Math.max(minTop,preferredTop));
+     const fittedY=fittedTop-top-origin*(1-scale);
+     const fit=smooth(0,.30,cAlpha);
+     laptopScale=rawScale+(scale-rawScale)*fit;
+     laptopY=rawY+(fittedY-rawY)*fit;
+   }
  }
  laptop.style.transform=small?`translate3d(0,${laptopY}px,0) scale(${laptopScale})`:
      `translateY(${laptopY}px) scale(${laptopScale}) rotateX(${lSlide*4}deg)`;
@@ -295,7 +381,8 @@ function render(now){requestPending=false;const target=pos(),small=innerWidth<=6
  $('scroll-hint').textContent=t>.94?'END OF THE ARCHIVE':t>.7?'THE NEXT CONNECTION':t>.24?'EXPLORE A CASE FILE':'SCROLL TO EXPLORE';
  document.querySelectorAll('nav [data-go]').forEach(b=>b.setAttribute('aria-current',String((state==='hero'&&b.dataset.go==='0')||(state==='catalogue'&&b.dataset.go==='.52')||(state==='contact'&&b.dataset.go==='1'))));
  lastState=state;
- if(small&&!reduced()&&t!==target)requestRender();
+ updateElasticReady();
+ if(small&&!reduced()&&p!==target)requestRender();
 }
 function requestRender(){if(!requestPending){requestPending=true;requestAnimationFrame(render)}}
 window.addEventListener('scroll',requestRender,{passive:true});window.addEventListener('resize',()=>{compute();requestRender()});
