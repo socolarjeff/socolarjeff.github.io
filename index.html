@@ -1,175 +1,295 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Jeffrey Socolar | A personal archive</title>
-<meta name="description" content="A personal archive of campaigns, coordination, creative projects and the work behind them. A locally previewable concept.">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header class="topbar">
-  <a class="brand" href="#home" id="brand-home"><span class="brand-badge" aria-hidden="true">js.</span><span class="brand-name">Jeffrey Socolar</span></a>
-  <nav aria-label="Page views"><button type="button" data-go="0" aria-current="true">The person</button><button type="button" data-go=".52" aria-current="false">The work</button><button type="button" data-go="1" aria-current="false">Contact</button></nav>
-  <span class="meta-top">Personal archive</span>
-</header>
-<main>
-<div class="journey" id="journey">
-  <div class="sticky-world" id="world">
-    <div class="world-grid" aria-hidden="true"></div><div class="ambient-ring" aria-hidden="true"></div>
-    <svg class="connection" viewBox="0 0 470 680" aria-hidden="true"><path d="M450 28 C200 100 355 220 197 257 S60 438 220 464 S370 566 108 659"/><circle cx="197" cy="257" r="5"/><circle cx="220" cy="464" r="5"/><circle cx="108" cy="659" r="5"/></svg>
-    <div class="scene-copy hero-copy" id="hero-copy">
-      <span class="eyebrow">01 / The person</span>
-      <h1><span>IT DIDN'T</span><span>JUST</span><span><em>happen.</em></span></h1>
-      <p class="lead">The work you see is only part of the story.</p>
-      <p class="detail">Hi! I'm Jeffrey. Jeff works, too. <em>(preferably lol)</em><br>I like making things happen and making things make sense.</p>
-      <div class="link-row"><button class="action primary" type="button" id="open-person" aria-haspopup="dialog" aria-controls="person-overlay">Meet the person</button><button class="action" type="button" data-go=".52">Discover the work</button></div>
-    </div>
-    <figure class="portrait" id="portrait" aria-label="Jeffrey Socolar's hanging, interactive personal ID">
-      <div class="id-swing" id="id-swing">
-      <div class="id-hanger" aria-hidden="true">
-        <div class="id-strap"><span>JEFFREY SOCOLAR&nbsp; / &nbsp;PERSONAL ARCHIVE</span></div>
-        <span class="id-fold"></span>
-        <span class="id-ring"></span>
-        <span class="id-swivel"></span>
-        <span class="id-hook"></span>
-      </div>
-      <div class="id-card" id="id-card">
-        <div class="id-flip-inner">
-          <button type="button" class="id-face id-front" id="id-flip-front" aria-label="Flip Jeffrey's ID to reveal contact details">
-            <span class="id-topline"><span>JS / PERSONAL FILE</span><span>NO. 001</span></span>
-            <img src="assets/personal/portrait.webp" alt="Original, unedited portrait of Jeffrey Socolar" draggable="false"/>
-            <span class="id-bottomline"><span><strong>Jeffrey Socolar</strong><small>Marketing / Operations / Execution</small></span><span class="id-flip-hint">TAP<br>TO FLIP</span></span>
-          </button>
-          <div class="id-face id-back" id="id-back" inert>
-            <div class="id-back-top"><span>JS / PERSONAL FILE</span><span>NO. 001</span></div>
-            <div class="id-back-content">
-              <span class="id-back-kicker">THE DETAILS</span>
-              <strong>Jeffrey <em>Socolar.</em></strong>
-              <div class="id-contact-grid">
-                <div class="id-contact-entry"><span class="id-field">EMAIL</span><a href="mailto:socolar.jeff@gmail.com">socolar.jeff@gmail.com</a></div>
-                <div class="id-contact-entry"><span class="id-field">PHONE</span><a href="tel:+6395248720867">+63 952 487 20867</a></div>
-                <div class="id-contact-entry"><span class="id-field">LINKEDIN</span><a href="https://www.linkedin.com/in/jeffrey-socolar-453b8a315/" target="_blank" rel="noopener noreferrer">linkedin.com/in/jeffrey-socolar-453b8a315/</a></div>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title>Jeffrey Socolar | A personal archive</title>
+    <meta name="description" content="A personal archive of campaigns, coordination, creative projects and the work behind them. A locally previewable concept.">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#home" id="brand-home"><span class="brand-badge" aria-hidden="true">js.</span><span class="brand-name">Jeffrey Socolar</span></a>
+      <nav aria-label="Page views">
+        <button type="button" data-go="0" aria-current="true">The person</button>
+        <button type="button" data-go=".52" aria-current="false">The work</button>
+        <button type="button" data-go="1" aria-current="false">Contact</button>
+      </nav>
+      <span class="meta-top">Personal archive</span>
+    </header>
+    <main>
+      <div class="journey" id="journey">
+        <div class="sticky-world" id="world">
+          <div class="world-grid" aria-hidden="true"></div>
+          <div class="ambient-ring" aria-hidden="true"></div>
+          <svg class="connection" viewBox="0 0 470 680" aria-hidden="true"><path d="M450 28 C200 100 355 220 197 257 S60 438 220 464 S370 566 108 659"/><circle cx="197" cy="257" r="5"/><circle cx="220" cy="464" r="5"/><circle cx="108" cy="659" r="5"/></svg>
+          <div class="scene-copy hero-copy" id="hero-copy">
+            <span class="eyebrow">01 / The person</span>
+            <h1><span>IT DIDN'T</span><span>JUST</span><span><em>happen.</em></span></h1>
+            <p class="lead">The work you see is only part of the story.</p>
+            <p class="detail">Hi! I'm Jeffrey. Jeff works, too. <em>(preferably lol)</em><br>I like making things happen and making things make sense.</p>
+            <div class="link-row"><button class="action primary" type="button" id="open-person" aria-haspopup="dialog" aria-controls="person-overlay">Meet the person</button><button class="action" type="button" data-go=".52">Discover the work</button></div>
+          </div>
+          <figure class="portrait" id="portrait" aria-label="Jeffrey Socolar's hanging, interactive personal ID">
+            <div class="id-swing" id="id-swing">
+              <div class="id-hanger" aria-hidden="true">
+                <div class="id-strap"><span>JEFFREY SOCOLAR&nbsp; / &nbsp;PERSONAL ARCHIVE</span></div>
+                <span class="id-fold"></span>
+                <span class="id-ring"></span>
+                <span class="id-swivel"></span>
+                <span class="id-hook"></span>
+              </div>
+              <div class="id-card" id="id-card">
+                <div class="id-flip-inner">
+                  <button type="button" class="id-face id-front" id="id-flip-front" aria-label="Flip Jeffrey's ID to reveal contact details">
+                    <span class="id-topline"><span>JS / PERSONAL FILE</span><span>NO. 001</span></span>
+                    <img src="assets/personal/portrait.webp" alt="Original, unedited portrait of Jeffrey Socolar" draggable="false"/>
+                    <span class="id-bottomline"><span><strong>Jeffrey Socolar</strong><small>Marketing / Operations / Execution</small></span><span class="id-flip-hint">TAP<br>TO FLIP</span></span>
+                  </button>
+                  <div class="id-face id-back" id="id-back" inert>
+                    <div class="id-back-top"><span>JS / PERSONAL FILE</span><span>NO. 001</span></div>
+                    <div class="id-back-content">
+                      <span class="id-back-kicker">THE DETAILS</span>
+                      <strong>Jeffrey <em>Socolar.</em></strong>
+                      <div class="id-contact-grid">
+                        <div class="id-contact-entry"><span class="id-field">EMAIL</span><a href="mailto:socolar.jeff@gmail.com">socolar.jeff@gmail.com</a></div>
+                        <div class="id-contact-entry"><span class="id-field">PHONE</span><a href="tel:+6395248720867">+63 952 487 20867</a></div>
+                        <div class="id-contact-entry"><span class="id-field">LINKEDIN</span><a href="https://www.linkedin.com/in/jeffrey-socolar-453b8a315/" target="_blank" rel="noopener noreferrer">linkedin.com/in/jeffrey-socolar-453b8a315/</a></div>
+                      </div>
+                    </div>
+                    <div class="id-back-footer"><span>ILOILO, PH</span><button type="button" id="id-flip-back" aria-label="Flip ID back to portrait">FLIP BACK</button></div>
+                  </div>
+                </div>
               </div>
             </div>
-            <div class="id-back-footer"><span>ILOILO, PH</span><button type="button" id="id-flip-back" aria-label="Flip ID back to portrait">FLIP BACK</button></div>
-          </div>
-        </div>
-      </div>
-        </div>
-    </figure>
-    <div class="scene-copy catalogue-copy" id="catalogue-copy" aria-hidden="true">
-      <span class="eyebrow">02 / A few things I've worked on</span>
-      <h2>Open the <em>archive.</em></h2>
-      <p class="catalogue-lead">Choose a project below, then open its case file to see what went into it.</p>
-      <h3 class="project-title" id="active-title">Squishyverse</h3>
-      <p class="project-meta" id="active-description">Creator partnerships, outreach and multi-market coordination.</p>
-      <p class="project-meta">My part: <strong id="active-role">Coordination / tracking</strong></p>
-      <button class="action open-file" type="button" id="open-file">Open case file</button>
-    </div>
-    <div class="laptop-area" id="laptop-area">
-      <div class="laptop"><div class="lid"><div class="webcam"></div>
-        <div id="screen-surface" class="screen-surface" role="button" tabindex="-1" aria-label="Open selected case study"><div class="screen-cover" id="screen-cover" data-id="squishy"><img class="screen-brand-logo" id="cover-title" alt="Squishyverse" decoding="async"><div class="screen-lower"><span id="screen-label">Creator operations</span><span>JS—001</span></div></div><div class="screen-rest" id="screen-rest" aria-hidden="true"><span>js.</span></div></div>
-      </div><div class="keyboard"></div></div><div class="desk" aria-hidden="true"></div>
-    </div>
-    <div class="file-rail" id="file-rail" role="group" aria-labelledby="file-rail-label">
-      <span class="file-rail-label" id="file-rail-label">Choose a project</span>
-      <button type="button" class="rail-item" data-id="squishy" aria-pressed="true"><span>01 / Creator ops</span><strong>Squishyverse</strong></button>
-      <button type="button" class="rail-item" data-id="isa" aria-pressed="false"><span>02 / Event</span><strong>ONE ISA RUN 2026</strong></button>
-      <button type="button" class="rail-item" data-id="opisina" aria-pressed="false"><span>03 / Digital</span><strong>The Opisina</strong></button>
-      <button type="button" class="rail-item" data-id="kommune" aria-pressed="false"><span>04 / Campaign</span><strong>Kommune &amp; Tiger<small>Fitness and Recovery Club</small></strong></button>
-    </div>
-    <div class="scene-copy contact-copy" id="contact-copy" aria-hidden="true">
-      <span class="eyebrow">03 / The connection</span>
-      <h2>Now that<br>we've <em>met.</em></h2>
-      <p>The finished work is only half the story. If the other half sounds like someone you'd like on your team, I'd love to hear from you.</p>
-      <a class="contact-mail" href="mailto:socolar.jeff@gmail.com" tabindex="-1">socolar.jeff@gmail.com</a><span class="contact-location">Iloilo City, Philippines</span>
-    </div>
-    <div class="contact-aside" id="contact-aside">Campaigns / coordination / digital work<br>Iloilo City, Philippines<br>Still curious? Start a conversation.</div>
-    <div class="world-status" aria-live="off"><strong id="scene-count">01 / 03</strong><span class="progress"><span id="progress-fill"></span></span><span id="scene-name">THE PERSON</span></div>
-    <div class="index-note" id="scroll-hint">SCROLL TO EXPLORE</div>
-  </div>
-</div>
-<div class="after-scroll" aria-hidden="true"></div>
-</main>
-
-<div class="person-overlay" id="person-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="person-heading">
-  <div class="person-scroll" id="person-scroll">
-    <header class="person-header"><span>Jeffrey Socolar / The Person</span><button type="button" id="close-person">Close file · Esc</button></header>
-    <article class="person-body">
-      <div class="person-opening">
-        <div>
-          <h2 id="person-heading">Hi! I'm <em>Jeffrey.</em></h2>
-          <p class="person-nickname">Jeff works, too. <em>(preferably lol)</em></p>
-          <p class="person-statement">I like making things happen and making things make sense.</p>
-          <p class="person-prose">Most of my work lives somewhere between ideas, people, processes and execution. Sometimes that means developing a campaign. Other times, it means building an entire system because the existing way of doing things could be better.</p>
-          <p class="person-prose">I'm naturally curious, admittedly particular about details, and always somewhere between organized and creative chaos.</p>
-        </div>
-        <figure class="person-portrait"><img src="assets/personal/portrait.webp" alt="Jeffrey Socolar, original portrait"><figcaption>The person behind it</figcaption></figure>
-      </div>
-      <section class="person-section">
-        <h3>How I <em>work.</em></h3>
-        <div class="philosophy-grid">
-          <p class="person-quote">Change is constant, and I'm all for that. <strong>Making things better than they used to be.</strong></p>
-          <div>
-            <p class="person-prose">I always end up going beyond what's expected of me (sometimes without even realizing it) and teaching myself things if it means making my work, or my colleagues' work, easier.</p>
-            <p class="person-prose">I believe that for the people working on the front side of things to do their best work, there has to be someone supporting them on the back end. I am that someone.</p>
-            <p class="person-prose">I work best in an environment where people trust me to do my job and believe I can get things done (because I will, lol), where I have people I can turn to when I need support, and where everyone's contributions are appreciated.</p>
-            <p class="person-prose">I'm also that type of person who somehow makes friends everywhere I go. I take my work seriously, but I don't want working together to feel miserable. I want to be someone people can rely on, feel comfortable approaching, and genuinely enjoy working with. At the end of the day, we're all people with lives outside of work, and I never want to lose sight of that.</p>
-            <p class="person-prose">I'm my own worst critic. I set high standards for myself, but what really motivates me is finding ways to do things better than I did before.</p>
-          </div>
-        </div>
-      </section>
-      <section class="person-section">
-        <h3>A few personal <em>discoveries.</em></h3>
-        <div class="person-discoveries"><article class="discovery"><h4>Too many tabs open</h4><p>Always. Research has a way of becoming its own project.</p></article><article class="discovery"><h4>A perfectionist, admittedly</h4><p>I can spend hours on details most people would consider finished. Typography, spacing and visual consistency included.</p></article><article class="discovery"><h4>Organized creative chaos</h4><p>I like everything in order, even when the process of getting there looks anything but.</p></article><article class="discovery"><h4>A new rabbit hole</h4><p>A new hobby rarely stays a casual interest. I want to learn how it works, then find ways to make it better.</p></article><article class="discovery"><h4>Always somewhere new</h4><p>Nature, a new café, a new food spot, or an impulsive room improvement project. There’s always something to explore.</p></article><article class="discovery"><h4>Iced coffee</h4><p>Always iced. No further explanation necessary.</p></article></div>
-        <div class="bruno-intro">
-          <h3>Meet my actual boss.</h3>
-          <p>Bruno. Doesn't pay me, rarely listens to me, somehow gets everything he wants.</p>
-        </div>
-        <div class="bruno-feature">
-          <figure class="bruno-photo"><img src="assets/personal/jeff-and-bruno.webp" alt="Jeffrey holding Bruno, his Siberian husky" loading="lazy"><figcaption>Bruno's personal assistant, apparently.</figcaption></figure>
-          <figure class="bruno-card">
-            <div class="bruno-card-top"><span>Personal archive / staff ID</span><span>BR–002</span></div>
-            <img src="assets/personal/bruno-id.webp" alt="Bruno, a brown and white Siberian husky" loading="lazy">
-            <figcaption><strong>Bruno</strong><span class="bruno-card-role">Chief Barketing Officer</span></figcaption>
-            <p>Supervises work. Demands attention. Takes his walk breaks very seriously.</p>
-            <div class="bruno-card-bottom"><span>FULL-TIME</span><span>VERY GOOD BOY</span></div>
           </figure>
+          <div class="scene-copy catalogue-copy" id="catalogue-copy" aria-hidden="true">
+            <span class="eyebrow">02 / A few things I've worked on</span>
+            <h2>Open the <em>archive.</em></h2>
+            <p class="catalogue-lead">Choose a project below, then open its case file to see what went into it.</p>
+            <h3 class="project-title" id="active-title">Squishyverse</h3>
+            <p class="project-meta" id="active-description">Creator partnerships, outreach and multi-market coordination.</p>
+            <p class="project-meta">My part: <strong id="active-role">Coordination / tracking</strong></p>
+            <button class="action open-file" type="button" id="open-file">Open case file</button>
+          </div>
+          <div class="laptop-area" id="laptop-area">
+            <div class="laptop">
+              <div class="lid">
+                <div class="webcam"></div>
+                <div id="screen-surface" class="screen-surface" role="button" tabindex="-1" aria-label="Open selected case study">
+                  <div class="screen-cover" id="screen-cover" data-id="squishy">
+                    <img class="screen-brand-logo" id="cover-title" alt="Squishyverse" decoding="async">
+                    <div class="screen-lower"><span id="screen-label">Creator operations</span><span>JS—001</span></div>
+                  </div>
+                  <div class="screen-rest" id="screen-rest" aria-hidden="true"><span>js.</span></div>
+                </div>
+              </div>
+              <div class="keyboard"></div>
+            </div>
+            <div class="desk" aria-hidden="true"></div>
+          </div>
+          <div class="file-rail" id="file-rail" role="group" aria-labelledby="file-rail-label">
+            <span class="file-rail-label" id="file-rail-label">Choose a project</span>
+            <button type="button" class="rail-item" data-id="squishy" aria-pressed="true"><span>01 / Creator ops</span><strong>Squishyverse</strong></button>
+            <button type="button" class="rail-item" data-id="isa" aria-pressed="false"><span>02 / Event</span><strong>ONE ISA RUN 2026</strong></button>
+            <button type="button" class="rail-item" data-id="opisina" aria-pressed="false"><span>03 / Digital</span><strong>The Opisina</strong></button>
+            <button type="button" class="rail-item" data-id="kommune" aria-pressed="false"><span>04 / Campaign</span><strong>Kommune &amp; Tiger<small>Fitness and Recovery Club</small></strong></button>
+          </div>
+          <div class="scene-copy contact-copy" id="contact-copy" aria-hidden="true">
+            <span class="eyebrow">03 / The connection</span>
+            <h2>Now that<br>we've <em>met.</em></h2>
+            <p>The finished work is only half the story. If the other half sounds like someone you'd like on your team, I'd love to hear from you.</p>
+            <a class="contact-mail" href="mailto:socolar.jeff@gmail.com" tabindex="-1">socolar.jeff@gmail.com</a><span class="contact-location">Iloilo City, Philippines</span>
+          </div>
+          <div class="contact-aside" id="contact-aside">Campaigns / coordination / digital work<br>Iloilo City, Philippines<br>Still curious? Start a conversation.</div>
+          <div class="world-status" aria-live="off"><strong id="scene-count">01 / 03</strong><span class="progress"><span id="progress-fill"></span></span><span id="scene-name">THE PERSON</span></div>
+          <div class="index-note" id="scroll-hint">SCROLL TO EXPLORE</div>
         </div>
-      </section>
-      <section class="person-section">
-        <h3>How I got <em>here.</em></h3>
-        <ol class="person-timeline"><li><time>Jan – Apr 2024</time><div><h4>Provincial Culture, Arts, History, and Tourism Office</h4><p class="timeline-role">Student Intern</p><p class="timeline-detail">On-site · Tourism statistics, reporting and event support</p></div></li><li><time>Jun 2024</time><div><h4>West Visayas State University</h4><p class="timeline-role">B.S. Tourism Management</p><p class="timeline-detail">Magna Cum Laude · WVSU Tourism Student Society event support</p></div></li><li><time>Jul 2024 – May 2025</time><div><h4>Kommune &amp; Tiger Fitness and Recovery Club</h4><p class="timeline-role">Sales &amp; Marketing Associate</p><p class="timeline-detail">On-site</p></div></li><li><time>Feb – Jul 2026</time><div><h4>Callbox Inc.</h4><p class="timeline-role">Sales Development Representative</p><p class="timeline-detail">On-site · APAC prospecting and lead qualification</p></div></li><li><time>May – Aug 2026</time><div><h4>KADE Global / Squishyverse</h4><p class="timeline-role">Influencer Marketing &amp; Operations Coordinator</p><p class="timeline-detail">Remote · Independent contractor</p></div></li><li><time>Sep 2026 – Present</time><div><h4>The Opisina</h4><p class="timeline-role">Brand Growth Marketing Lead</p><p class="timeline-detail">Remote · Creator marketing, campaigns and internal operations</p></div></li><li><time>Oct – Nov 2026</time><div><h4>ONE ISA RUN 2026</h4><p class="timeline-role">Client project under The Opisina</p><p class="timeline-detail">Remote creative work · On-site photo/video team supervision on race day</p></div></li></ol>
-      </section>
-      <div class="person-end"><p>The work you see is only part of the story. Here’s what it took.</p><button type="button" class="action primary" id="person-to-work">Explore the work</button></div>
-    </article>
-  </div>
-</div>
-
-<div class="case-overlay" id="case-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Selected project case study">
-  <div class="case-motion-cover" id="case-motion-cover" aria-hidden="true"><img id="case-motion-logo" alt="" decoding="async"></div>
-  <div class="case-scroll" id="case-scroll">
-    <header class="case-header"><span>Jeffrey Socolar / Personal archive / <span id="case-index">File 01</span></span><button class="close-case" id="close-case" type="button">Close file · Esc</button></header>
-    <div class="case-body">
-      <div class="case-intro-header">
-        <div class="case-title-group"><h2 id="case-title">Squishyverse</h2><p class="case-tagline" id="case-tagline"></p></div>
-        <img class="case-brand-mark" id="case-brand-mark" alt="" decoding="async">
       </div>
-      <dl class="case-data"><div><dt>Role</dt><dd id="case-involvement"></dd></div><div><dt>Project context</dt><dd id="case-project"></dd></div><div><dt>Period</dt><dd id="case-period"></dd></div></dl>
-      <p class="case-summary" id="case-summary"></p>
-      <div id="case-stats" class="case-stats" hidden></div>
-      <div id="case-sections" class="case-sections"></div>
-      <p class="case-closing" id="case-closing"></p>
-      <button class="case-end" type="button" id="case-end-close">Return to catalogue</button>
+      <div class="after-scroll" aria-hidden="true"></div>
+    </main>
+    <div class="person-overlay" id="person-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="person-heading">
+      <div class="person-scroll" id="person-scroll">
+        <header class="person-header"><span>Jeffrey Socolar / The Person</span><button type="button" id="close-person">Close file · Esc</button></header>
+        <article class="person-body">
+          <div class="person-opening">
+            <div>
+              <h2 id="person-heading">Hi! I'm <em>Jeffrey.</em></h2>
+              <p class="person-nickname">Jeff works, too. <em>(preferably lol)</em></p>
+              <p class="person-statement">I like making things happen and making things make sense.</p>
+              <p class="person-prose">Most of my work lives somewhere between ideas, people, processes and execution. Sometimes that means developing a campaign. Other times, it means building an entire system because the existing way of doing things could be better.</p>
+              <p class="person-prose">I'm naturally curious, admittedly particular about details, and always somewhere between organized and creative chaos.</p>
+            </div>
+            <figure class="person-portrait">
+              <img src="assets/personal/portrait.webp" alt="Jeffrey Socolar, original portrait">
+              <figcaption>The person behind it</figcaption>
+            </figure>
+          </div>
+          <section class="person-section">
+            <h3>How I <em>work.</em></h3>
+            <div class="philosophy-grid">
+              <p class="person-quote">Change is constant, and I'm all for that. <strong>Making things better than they used to be.</strong></p>
+              <div>
+                <p class="person-prose">I always end up going beyond what's expected of me (sometimes without even realizing it) and teaching myself things if it means making my work, or my colleagues' work, easier.</p>
+                <p class="person-prose">I believe that for the people working on the front side of things to do their best work, there has to be someone supporting them on the back end. I am that someone.</p>
+                <p class="person-prose">I work best in an environment where people trust me to do my job and believe I can get things done (because I will, lol), where I have people I can turn to when I need support, and where everyone's contributions are appreciated.</p>
+                <p class="person-prose">I'm also that type of person who somehow makes friends everywhere I go. I take my work seriously, but I don't want working together to feel miserable. I want to be someone people can rely on, feel comfortable approaching, and genuinely enjoy working with. At the end of the day, we're all people with lives outside of work, and I never want to lose sight of that.</p>
+                <p class="person-prose">I'm my own worst critic. I set high standards for myself, but what really motivates me is finding ways to do things better than I did before.</p>
+              </div>
+            </div>
+          </section>
+          <section class="person-section">
+            <h3>A few personal <em>discoveries.</em></h3>
+            <div class="person-discoveries">
+              <article class="discovery">
+                <h4>Too many tabs open.</h4>
+                <p>In my browser. In my head. Always in both.</p>
+              </article>
+              <article class="discovery">
+                <h4>A perfectionist, admittedly.</h4>
+                <p>I can spend hours perfecting the smallest details (on my own time, of course).</p>
+              </article>
+              <article class="discovery">
+                <h4>Organized creative chaos.</h4>
+                <p>The process might look chaotic, but everything has its place. There's a method to it. I promise.</p>
+              </article>
+              <article class="discovery">
+                <h4>Always curious.</h4>
+                <p>New places, new hobbies, new rabbit holes.</p>
+              </article>
+              <article class="discovery">
+                <h4>Always improving something.</h4>
+                <p>My room or someone else's life. Whichever comes first that day.</p>
+              </article>
+              <article class="discovery">
+                <h4>Always iced.</h4>
+                <p>Yes, coffee. Regardless of the weather.</p>
+              </article>
+            </div>
+            <div class="bruno-intro">
+              <h3>Meet my actual boss.</h3>
+              <p>Bruno. Doesn't pay me, rarely listens to me, somehow gets everything he wants.</p>
+            </div>
+            <div class="bruno-feature">
+              <figure class="bruno-photo">
+                <img src="assets/personal/jeff-and-bruno.webp" alt="Jeffrey holding Bruno, his Siberian husky" loading="lazy">
+                <figcaption>Bruno's personal assistant, apparently. <strong>Full-time. Unpaid.</strong></figcaption>
+              </figure>
+              <figure class="bruno-card">
+                <div class="bruno-card-top"><span>Personal archive / staff ID</span><span>BR–002</span></div>
+                <img src="assets/personal/bruno-id.webp" alt="Bruno, a brown and white Siberian husky" loading="lazy">
+                <figcaption><strong>Bruno</strong><span class="bruno-card-role">Chief Barketing Officer</span></figcaption>
+                <p>Supervises work. Demands attention. Takes his walk breaks very seriously.</p>
+                <div class="bruno-card-bottom"><span>FULL-TIME</span><span>VERY GOOD BOY</span></div>
+              </figure>
+            </div>
+          </section>
+          <section class="person-section">
+            <h3>How I got <em>here.</em></h3>
+            <ol class="person-timeline">
+              <li>
+                <time>Jan – Apr 2024</time>
+                <div>
+                  <h4>Provincial Culture, Arts, History, and Tourism Office</h4>
+                  <p class="timeline-role">Student Intern</p>
+                  <p class="timeline-detail">On-site · Tourism statistics, reporting and event support</p>
+                </div>
+              </li>
+              <li>
+                <time>Jun 2024</time>
+                <div>
+                  <h4>West Visayas State University</h4>
+                  <p class="timeline-role">B.S. Tourism Management</p>
+                  <p class="timeline-detail">Magna Cum Laude · WVSU Tourism Student Society event support</p>
+                </div>
+              </li>
+              <li>
+                <time>Jul 2024 – May 2025</time>
+                <div>
+                  <h4>Kommune &amp; Tiger Fitness and Recovery Club</h4>
+                  <p class="timeline-role">Sales &amp; Marketing Associate</p>
+                  <p class="timeline-detail">On-site</p>
+                </div>
+              </li>
+              <li>
+                <time>Feb – Jul 2026</time>
+                <div>
+                  <h4>Callbox Inc.</h4>
+                  <p class="timeline-role">Sales Development Representative</p>
+                  <p class="timeline-detail">On-site · APAC prospecting and lead qualification</p>
+                </div>
+              </li>
+              <li>
+                <time>May – Aug 2026</time>
+                <div>
+                  <h4>KADE Global / Squishyverse</h4>
+                  <p class="timeline-role">Influencer Marketing &amp; Operations Coordinator (Independent Contractor)</p>
+                  <p class="timeline-detail">Remote</p>
+                </div>
+              </li>
+              <li>
+                <time>Sep 2026 – Present</time>
+                <div>
+                  <h4>The Opisina</h4>
+                  <p class="timeline-role">Brand Growth Marketing Lead</p>
+                  <p class="timeline-detail">Remote · Creator marketing, campaigns and internal operations</p>
+                </div>
+              </li>
+            </ol>
+          </section>
+          <div class="person-end">
+            <p>The work you see is only part of the story. Here’s what it took.</p>
+            <button type="button" class="action primary" id="person-to-work">Explore the work</button>
+          </div>
+        </article>
+      </div>
     </div>
-  </div>
-</div>
-<dialog id="asset-dialog" aria-labelledby="asset-dialog-title">
- <header class="asset-dialog-header"><div><strong id="asset-dialog-title"></strong><p id="asset-dialog-caption"></p></div><div class="asset-dialog-actions"><button type="button" id="asset-size" class="close-case">Full size</button><button type="button" id="asset-close" class="close-case">Close · Esc</button></div></header>
- <div id="asset-view-scroll" class="asset-view-scroll"><img id="asset-full-image" alt=""></div>
-</dialog>
-<script src="content/projects.js"></script>
-<script src="content/gallery.js"></script>
-<script src="script.js"></script>
-</body>
+    <div class="case-overlay" id="case-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Selected project case study">
+      <div class="case-motion-cover" id="case-motion-cover" aria-hidden="true"><img id="case-motion-logo" alt="" decoding="async"></div>
+      <div class="case-scroll" id="case-scroll">
+        <header class="case-header"><span>Jeffrey Socolar / Personal archive / <span id="case-index">File 01</span></span><button class="close-case" id="close-case" type="button">Close file · Esc</button></header>
+        <div class="case-body">
+          <div class="case-intro-header">
+            <div class="case-title-group">
+              <h2 id="case-title">Squishyverse</h2>
+              <p class="case-tagline" id="case-tagline"></p>
+            </div>
+            <img class="case-brand-mark" id="case-brand-mark" alt="" decoding="async">
+          </div>
+          <dl class="case-data">
+            <div>
+              <dt>Role</dt>
+              <dd id="case-involvement"></dd>
+            </div>
+            <div>
+              <dt>Project context</dt>
+              <dd id="case-project"></dd>
+            </div>
+            <div>
+              <dt>Period</dt>
+              <dd id="case-period"></dd>
+            </div>
+          </dl>
+          <p class="case-summary" id="case-summary"></p>
+          <div id="case-stats" class="case-stats" hidden></div>
+          <div id="case-sections" class="case-sections"></div>
+          <p class="case-closing" id="case-closing"></p>
+          <button class="case-end" type="button" id="case-end-close">Return to catalogue</button>
+        </div>
+      </div>
+    </div>
+    <dialog id="asset-dialog" aria-labelledby="asset-dialog-title">
+      <header class="asset-dialog-header">
+        <div>
+          <strong id="asset-dialog-title"></strong>
+          <p id="asset-dialog-caption"></p>
+        </div>
+        <div class="asset-dialog-actions"><button type="button" id="asset-size" class="close-case">Full size</button><button type="button" id="asset-close" class="close-case">Close · Esc</button></div>
+      </header>
+      <div id="asset-view-scroll" class="asset-view-scroll"><img id="asset-full-image" alt=""></div>
+    </dialog>
+    <script src="content/projects.js"></script>
+    <script src="content/gallery.js"></script>
+    <script src="script.js"></script>
+  </body>
 </html>
